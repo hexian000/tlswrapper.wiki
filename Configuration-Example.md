@@ -1,5 +1,3 @@
-# Configuration
-
 Example:
 
 `client -> peer1 -> peer0 <- peer2 -> server`
