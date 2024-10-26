@@ -1,8 +1,24 @@
-Example:
+## Connection Graph
 
-`client -> peer1 -> peer0 <- peer2 -> server`
+`client -n> peer1 -1> peer0 <1- peer2 -n> server`
 
-For simpler cases, just remove the unused fragments.
+## Generating Key Pair
+
+```sh
+# generate private root certificate
+./tlswrapper -gencerts ca
+# ca-cert.pem, ca-key.pem
+
+# generate peer certificates
+./tlswrapper -gencerts peer0,peer1,peer2 -sign ca
+# peerN-cert.pem, peerN-key.pem
+```
+
+Adding a certificate to `"authcerts"` will allow all certificates signed by it (including itself).
+
+## Creating Config Files
+
+*For simpler cases, just remove the unused fragments.*
 
 **peer0.json**: If peer name is `peer2`, ask for `myhttp` service.
 
