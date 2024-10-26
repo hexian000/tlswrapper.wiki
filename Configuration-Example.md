@@ -96,7 +96,7 @@ Adding a certificate to `"authcerts"` will allow all certificates signed by it (
 }
 ```
 
-Create a single configuration file for easier distribution:
+Import all PEM files to create a single configuration file for easier distribution:
 
 ```sh
 ./tlswrapper -c peer0.json -dumpconfig 2>peer0/config.json
